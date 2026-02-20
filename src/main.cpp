@@ -9,7 +9,7 @@ using namespace geode::prelude;
 $on_mod(Loaded) {
 	(void) Mod::get()->registerCustomSettingType("configdir", &MyButtonSettingV3::parse);
 	Manager::loadStuff();
-	listenForAllSettingChanges([](std::shared_ptr<SettingV3> _) { Manager::loadStuff(); });
+	listenForAllSettingChanges([](std::string_view, std::shared_ptr<SettingV3>) { Manager::loadStuff(); });
 	auto readme = Mod::get()->getConfigDir() / R"(README.txt)";
 	if (std::filesystem::exists(readme)) return;
 	const std::string& content = R"(Hi there! TexturePlatformerButtons doesn't come with any preset files for platformer button textures.
@@ -237,8 +237,8 @@ class $modify(MyUILayer, UILayer) {
 		findAndAddTextures(this, m_gameLayer);
 	}
 
-	bool processUINodeTouch(GJUITouchEvent touchEvent, int p1, cocos2d::CCPoint point, GJUINode* node) {
-		const bool result = UILayer::processUINodeTouch(touchEvent, p1, point, node);
+	bool processUINodeTouch(GJUITouchEvent touchEvent, int p1, cocos2d::CCPoint point, GJUINode* node, double bullshit) {
+		const bool result = UILayer::processUINodeTouch(touchEvent, p1, point, node, bullshit);
 		const Manager* manager = Manager::getSharedInstance();
 		if (!manager->enabled || !m_uiNodes || !m_gameLayer || !m_gameLayer->m_level || !m_gameLayer->m_level->isPlatformer() || !node->getChildren() || node->getChildrenCount() < 1) return result;
 
