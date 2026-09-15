@@ -1,5 +1,4 @@
 #include <Geode/modify/PlayLayer.hpp>
-#include <Geode/modify/MenuLayer.hpp>
 #include <Geode/modify/UILayer.hpp>
 #include "Settings.hpp"
 #include "Manager.hpp"
@@ -233,14 +232,14 @@ class $modify(MyUILayer, UILayer) {
 	void resetUINodeState() {
 		UILayer::resetUINodeState();
 	#endif
-		if (!m_uiNodes || !m_gameLayer || !m_gameLayer->m_level || !m_gameLayer->m_level->isPlatformer()) return;
+		if (!m_uiNodes || !m_gameLayer || !m_gameLayer->m_level || !m_inPlatformer) return;
 		findAndAddTextures(this, m_gameLayer);
 	}
 
-	bool processUINodeTouch(GJUITouchEvent touchEvent, int p1, cocos2d::CCPoint point, GJUINode* node, double bullshit) {
+	bool processUINodeTouch(GJUITouchEvent touchEvent, int p1, cocos2d::CCPoint point,w GJUINode* node, double bullshit) {
 		const bool result = UILayer::processUINodeTouch(touchEvent, p1, point, node, bullshit);
 		const Manager* manager = Manager::getSharedInstance();
-		if (!manager->enabled || !m_uiNodes || !m_gameLayer || !m_gameLayer->m_level || !m_gameLayer->m_level->isPlatformer() || !node->getChildren() || node->getChildrenCount() < 1) return result;
+		if (!manager->enabled || !m_uiNodes || !m_gameLayer || !m_inPlatformer || !node->getChildren() || node->getChildrenCount() < 1) return result;
 
 		const bool is2P = m_gameLayer->m_level->m_twoPlayerMode;
 
@@ -307,7 +306,7 @@ themselves during game pause. pretty stupid but oh well
 class $modify(MyPlayLayer, PlayLayer) {
 	void resume() {
 		PlayLayer::resume();
-		if (!m_uiLayer || !m_uiLayer->m_uiNodes) return;
+		if (!m_uiLayer || !m_uiLayer->m_uiNodes || !m_uiLayer->m_inPlatformer) return;
 
 		const Manager* manager = Manager::getSharedInstance();
 		if (!manager->enabled) return;
@@ -324,15 +323,6 @@ class $modify(MyPlayLayer, PlayLayer) {
 	}
 };
 
-class $modify(MyMenuLayer, MenuLayer) {
-	bool init() {
-		if (!MenuLayer::init()) return false;
-
-		Manager* manager = Manager::getSharedInstance();
-		if (manager->calledAlready) return true;
-
-		manager->hasNodeIDs = Utils::isModLoaded("geode.node-ids");
-
-		return true;
-	}
-};
+$on_game(Loaded) {
+	Manager::getSharedInstance()->hasNodeIDs = Utils::isModLoaded("geode.node-ids");
+}
