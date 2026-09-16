@@ -236,7 +236,7 @@ class $modify(MyUILayer, UILayer) {
 		findAndAddTextures(this, m_gameLayer);
 	}
 
-	bool processUINodeTouch(GJUITouchEvent touchEvent, int p1, cocos2d::CCPoint point,w GJUINode* node, double bullshit) {
+	bool processUINodeTouch(GJUITouchEvent touchEvent, int p1, cocos2d::CCPoint point, GJUINode* node, double bullshit) {
 		const bool result = UILayer::processUINodeTouch(touchEvent, p1, point, node, bullshit);
 		const Manager* manager = Manager::getSharedInstance();
 		if (!manager->enabled || !m_uiNodes || !m_gameLayer || !m_inPlatformer || !node->getChildren() || node->getChildrenCount() < 1) return result;
