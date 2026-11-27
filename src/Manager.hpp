@@ -155,30 +155,44 @@ public:
 		instance->disableTintingP1RightTwoPlayer = Utils::getBool("disableTintingP1RightTwoPlayer");
 		instance->disableTintingP2RightTwoPlayer = Utils::getBool("disableTintingP2RightTwoPlayer");
 
-		instance->jumpMainTextureP1TwoPlayer = geode::utils::string::pathToString(Mod::get()->getSettingValue<std::filesystem::path>("jumpMainTextureP1TwoPlayer"));
-		if (!geode::utils::string::endsWith(instance->jumpMainTextureP1TwoPlayer, ".png") || !std::filesystem::exists(instance->jumpMainTextureP1TwoPlayer)) instance->jumpMainTextureP1TwoPlayer = "";
-		instance->jumpMainTextureP2TwoPlayer = geode::utils::string::pathToString(Mod::get()->getSettingValue<std::filesystem::path>("jumpMainTextureP2TwoPlayer"));
-		if (!geode::utils::string::endsWith(instance->jumpMainTextureP2TwoPlayer, ".png") || !std::filesystem::exists(instance->jumpMainTextureP2TwoPlayer)) instance->jumpMainTextureP2TwoPlayer = "";
-		instance->leftMainTextureP1TwoPlayer = geode::utils::string::pathToString(Mod::get()->getSettingValue<std::filesystem::path>("leftMainTextureP1TwoPlayer"));
-		if (!geode::utils::string::endsWith(instance->leftMainTextureP1TwoPlayer, ".png") || !std::filesystem::exists(instance->leftMainTextureP1TwoPlayer)) instance->leftMainTextureP1TwoPlayer = "";
-		instance->leftMainTextureP2TwoPlayer = geode::utils::string::pathToString(Mod::get()->getSettingValue<std::filesystem::path>("leftMainTextureP2TwoPlayer"));
-		if (!geode::utils::string::endsWith(instance->leftMainTextureP2TwoPlayer, ".png") || !std::filesystem::exists(instance->leftMainTextureP2TwoPlayer)) instance->leftMainTextureP2TwoPlayer = "";
-		instance->rightMainTextureP1TwoPlayer = geode::utils::string::pathToString(Mod::get()->getSettingValue<std::filesystem::path>("rightMainTextureP1TwoPlayer"));
-		if (!geode::utils::string::endsWith(instance->rightMainTextureP1TwoPlayer, ".png") || !std::filesystem::exists(instance->rightMainTextureP1TwoPlayer)) instance->rightMainTextureP1TwoPlayer = "";
-		instance->rightMainTextureP2TwoPlayer = geode::utils::string::pathToString(Mod::get()->getSettingValue<std::filesystem::path>("rightMainTextureP2TwoPlayer"));
-		if (!geode::utils::string::endsWith(instance->rightMainTextureP2TwoPlayer, ".png") || !std::filesystem::exists(instance->rightMainTextureP2TwoPlayer)) instance->rightMainTextureP2TwoPlayer = "";
+		instance->jumpMainTextureP1TwoPlayer = "";
+		instance->jumpMainTextureP2TwoPlayer = "";
+		instance->leftMainTextureP1TwoPlayer = "";
+		instance->leftMainTextureP2TwoPlayer = "";
+		instance->rightMainTextureP1TwoPlayer = "";
+		instance->rightMainTextureP2TwoPlayer = "";
 
-		instance->jumpPressedTextureP1TwoPlayer = geode::utils::string::pathToString(Mod::get()->getSettingValue<std::filesystem::path>("jumpPressedTextureP1TwoPlayer"));
-		if (!geode::utils::string::endsWith(instance->jumpPressedTextureP1TwoPlayer, ".png") || !std::filesystem::exists(instance->jumpPressedTextureP1TwoPlayer)) instance->jumpPressedTextureP1TwoPlayer = "";
-		instance->jumpPressedTextureP2TwoPlayer = geode::utils::string::pathToString(Mod::get()->getSettingValue<std::filesystem::path>("jumpPressedTextureP2TwoPlayer"));
-		if (!geode::utils::string::endsWith(instance->jumpPressedTextureP2TwoPlayer, ".png") || !std::filesystem::exists(instance->jumpPressedTextureP2TwoPlayer)) instance->jumpPressedTextureP2TwoPlayer = "";
-		instance->leftPressedTextureP1TwoPlayer = geode::utils::string::pathToString(Mod::get()->getSettingValue<std::filesystem::path>("leftPressedTextureP1TwoPlayer"));
-		if (!geode::utils::string::endsWith(instance->leftPressedTextureP1TwoPlayer, ".png") || !std::filesystem::exists(instance->leftPressedTextureP1TwoPlayer)) instance->leftPressedTextureP1TwoPlayer = "";
-		instance->leftPressedTextureP2TwoPlayer = geode::utils::string::pathToString(Mod::get()->getSettingValue<std::filesystem::path>("leftPressedTextureP2TwoPlayer"));
-		if (!geode::utils::string::endsWith(instance->leftPressedTextureP2TwoPlayer, ".png") || !std::filesystem::exists(instance->leftPressedTextureP2TwoPlayer)) instance->leftPressedTextureP2TwoPlayer = "";
-		instance->rightPressedTextureP1TwoPlayer = geode::utils::string::pathToString(Mod::get()->getSettingValue<std::filesystem::path>("rightPressedTextureP1TwoPlayer"));
-		if (!geode::utils::string::endsWith(instance->rightPressedTextureP1TwoPlayer, ".png") || !std::filesystem::exists(instance->rightPressedTextureP1TwoPlayer)) instance->rightPressedTextureP1TwoPlayer = "";
-		instance->rightPressedTextureP2TwoPlayer = geode::utils::string::pathToString(Mod::get()->getSettingValue<std::filesystem::path>("rightPressedTextureP2TwoPlayer"));
-		if (!geode::utils::string::endsWith(instance->rightPressedTextureP2TwoPlayer, ".png") || !std::filesystem::exists(instance->rightPressedTextureP2TwoPlayer)) instance->rightPressedTextureP2TwoPlayer = "";
+		auto jumpMainTextureP1TwoPlayerTemp = Mod::get()->getSettingValue<asp::fs::Path>("jumpMainTextureP1TwoPlayer");
+		if ((jumpMainTextureP1TwoPlayerTemp.extension().value == "png") && jumpMainTextureP1TwoPlayerTemp.exists()) instance->jumpMainTextureP1TwoPlayer = jumpMainTextureP1TwoPlayerTemp.string();
+		auto jumpMainTextureP2TwoPlayerTemp = Mod::get()->getSettingValue<asp::fs::Path>("jumpMainTextureP2TwoPlayer");
+		if ((jumpMainTextureP2TwoPlayerTemp.extension().value == "png") && jumpMainTextureP2TwoPlayerTemp.exists()) instance->jumpMainTextureP2TwoPlayer = jumpMainTextureP2TwoPlayerTemp.string();
+		auto leftMainTextureP1TwoPlayerTemp = Mod::get()->getSettingValue<asp::fs::Path>("leftMainTextureP1TwoPlayer");
+		if ((leftMainTextureP1TwoPlayerTemp.extension().value == "png") && leftMainTextureP1TwoPlayerTemp.exists()) instance->leftMainTextureP1TwoPlayer = leftMainTextureP1TwoPlayerTemp.string();
+		auto leftMainTextureP2TwoPlayerTemp = Mod::get()->getSettingValue<asp::fs::Path>("leftMainTextureP2TwoPlayer");
+		if ((leftMainTextureP2TwoPlayerTemp.extension().value == "png") && leftMainTextureP2TwoPlayerTemp.exists()) instance->leftMainTextureP2TwoPlayer = leftMainTextureP2TwoPlayerTemp.string();
+		auto rightMainTextureP1TwoPlayerTemp = Mod::get()->getSettingValue<asp::fs::Path>("rightMainTextureP1TwoPlayer");
+		if ((rightMainTextureP1TwoPlayerTemp.extension().value == "png") && rightMainTextureP1TwoPlayerTemp.exists()) instance->rightMainTextureP1TwoPlayer = rightMainTextureP1TwoPlayerTemp.string();
+		auto rightMainTextureP2TwoPlayerTemp = Mod::get()->getSettingValue<asp::fs::Path>("rightMainTextureP2TwoPlayer");
+		if ((rightMainTextureP2TwoPlayerTemp.extension().value == "png") && rightMainTextureP2TwoPlayerTemp.exists()) instance->rightMainTextureP2TwoPlayer = rightMainTextureP2TwoPlayerTemp.string();
+
+		instance->jumpPressedTextureP1TwoPlayer = "";
+		instance->jumpPressedTextureP2TwoPlayer = "";
+		instance->leftPressedTextureP1TwoPlayer = "";
+		instance->leftPressedTextureP2TwoPlayer = "";
+		instance->rightPressedTextureP1TwoPlayer = "";
+		instance->rightPressedTextureP2TwoPlayer = "";
+
+		auto jumpPressedTextureP1TwoPlayerTemp = Mod::get()->getSettingValue<asp::fs::Path>("jumpPressedTextureP1TwoPlayer");
+		if ((jumpPressedTextureP1TwoPlayerTemp.extension().value == "png") && jumpPressedTextureP1TwoPlayerTemp.exists()) instance->jumpPressedTextureP1TwoPlayer = jumpPressedTextureP1TwoPlayerTemp.string();
+		auto jumpPressedTextureP2TwoPlayerTemp = Mod::get()->getSettingValue<asp::fs::Path>("jumpPressedTextureP2TwoPlayer");
+		if ((jumpPressedTextureP2TwoPlayerTemp.extension().value == "png") && jumpPressedTextureP2TwoPlayerTemp.exists()) instance->jumpPressedTextureP2TwoPlayer = jumpPressedTextureP2TwoPlayerTemp.string();
+		auto leftPressedTextureP1TwoPlayerTemp = Mod::get()->getSettingValue<asp::fs::Path>("leftPressedTextureP1TwoPlayer");
+		if ((leftPressedTextureP1TwoPlayerTemp.extension().value == "png") && leftPressedTextureP1TwoPlayerTemp.exists()) instance->leftPressedTextureP1TwoPlayer = leftPressedTextureP1TwoPlayerTemp.string();
+		auto leftPressedTextureP2TwoPlayerTemp = Mod::get()->getSettingValue<asp::fs::Path>("leftPressedTextureP2TwoPlayer");
+		if ((leftPressedTextureP2TwoPlayerTemp.extension().value == "png") && leftPressedTextureP2TwoPlayerTemp.exists()) instance->leftPressedTextureP2TwoPlayer = leftPressedTextureP2TwoPlayerTemp.string();
+		auto rightPressedTextureP1TwoPlayerTemp = Mod::get()->getSettingValue<asp::fs::Path>("rightPressedTextureP1TwoPlayer");
+		if ((rightPressedTextureP1TwoPlayerTemp.extension().value == "png") && rightPressedTextureP1TwoPlayerTemp.exists()) instance->rightPressedTextureP1TwoPlayer = rightPressedTextureP1TwoPlayerTemp.string();
+		auto rightPressedTextureP2TwoPlayerTemp = Mod::get()->getSettingValue<asp::fs::Path>("rightPressedTextureP2TwoPlayer");
+		if ((rightPressedTextureP2TwoPlayerTemp.extension().value == "png") && rightPressedTextureP2TwoPlayerTemp.exists()) instance->rightPressedTextureP2TwoPlayer = rightPressedTextureP2TwoPlayerTemp.string();
 	}
 };
