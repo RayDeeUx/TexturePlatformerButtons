@@ -10,7 +10,7 @@ $on_mod(Loaded) {
 	Manager::loadStuff();
 	listenForAllSettingChanges([](std::string_view, std::shared_ptr<SettingV3>) { Manager::loadStuff(); });
 	auto readme = Mod::get()->getConfigDir() / R"(README.txt)";
-	if (std::filesystem::exists(readme)) return;
+	if (readme.exists()) return;
 	const std::string& content = R"(Hi there! TexturePlatformerButtons doesn't come with any preset files for platformer button textures.
 I have zero faith in you to name your image files while following a specific format, and covering every imaginable combination and permutation of the words "player", "1"/"one"/"2"/"two", "left"/"jump"/"right", and "main"/"pressed" is beyond what this mod was designed to do.
 However, setting the textures of six different buttons (twelve if you want custom textures when the button is pressed) gets real tedious real fast.
