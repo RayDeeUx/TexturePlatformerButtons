@@ -1,5 +1,5 @@
 # TexturePlatformerButtons Changelog
-## v1.0.5
+## v1.0.5 and v1.0.6
 - 2.2091 as a game update was a net negative.
 ## v1.0.4
 - Minor refactors.
